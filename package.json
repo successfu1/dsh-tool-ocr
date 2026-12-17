@@ -1,0 +1,61 @@
+{
+  "name": "@successfu1/dsh-tool-ocr",
+  "version": "1.0.2",
+  "description": "Локальное распознавание текста (OCR) для DeepSeek Harness: изображения, PDF и HEIC, диапазоны страниц, автоопределение языка, координаты строк, проверка сумм и таблицы Markdown — на встроенном движке nbocr (PaddleOCR PP-OCRv6/PP-OCRv5). Local, on-device OCR for DeepSeek Harness: images, PDF and HEIC with page ranges, automatic language detection, line coordinates, review flags and Markdown tables.",
+  "license": "MIT",
+  "author": {
+    "name": "Эдуард Солоухин",
+    "url": "https://github.com/successfu1"
+  },
+  "type": "module",
+  "keywords": [
+    "dsh-plugin",
+    "ocr",
+    "nbocr",
+    "paddleocr",
+    "pdf",
+    "heic",
+    "russian",
+    "chinese"
+  ],
+  "engines": {
+    "dsh": "^0.2.2-rc.5 || ^0.3.0-rc.2"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "scripts/install-engine.mjs",
+    "scripts/node-runner.mjs",
+    "icon.svg",
+    "README*.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "engine:install": "node scripts/install-engine.mjs"
+  },
+  "dependencies": {
+    "@hyzyla/pdfium": "^3.0.0",
+    "heic-convert": "^2.1.0",
+    "sharp": "^0.35.6"
+  }
+}

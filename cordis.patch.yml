@@ -1,0 +1,3 @@
+- insert:
+    - id: tool-ocr
+      name: '@successfu1/dsh-tool-ocr'
